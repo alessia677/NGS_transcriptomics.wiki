@@ -1,6 +1,6 @@
-**## Practical NGS processing and Analysis The aim of this practical is to extend the hands-on to the comparison of brain and liver. Use the same R wrappers and similar commands used in the hands-on and follow these steps: **
+**Practical NGS processing and Analysis The aim of this practical is to extend the hands-on to the comparison of brain and liver. Use the same R wrappers and similar commands used in the hands-on and follow these steps:**
 
-**# 1.	Perform differential expression analysis between brain and liver using the EdgeR. Present results using a heatmap with hierarchical clustering in rows and columns and colored classification of differentially expressed genes (DEGs), i.e. overexpressed in brain versus liver and the other way around. **
+**1.Perform differential expression analysis between brain and liver using the EdgeR. Present results using a heatmap with hierarchical clustering in rows and columns and colored classification of differentially expressed genes (DEGs), i.e. overexpressed in brain versus liver and the other way around.**
 
 The first step of this project has been to perform a differential expression analysis between brain and liver using the package EdgeR. To do this I used the code of the Hands On (reported in the read me .txt) with a change in the coefficient (3 instead of 2, meaning the comparison between brain and liver and not brain and heart). So, we obtained from this first step 118 genes overexpressed in brain compared to liver and 107 overexpressed genes in liver compared to brain. Now, we use this data to run an heatmap. In the plot we can perfectly distinguish how the genes overexpressed in liver are, instead, low expressed in brain and viceversa. The clustering is made dividing the genes by the tissues. 
 
@@ -8,7 +8,7 @@ The first step of this project has been to perform a differential expression ana
 
 Another consideration could be done looking at the gene type of the overexpression in both tissues, for example, in the case of the brain there is an heterogeneous presence of gene types while in the liver we can see basically protein-coding with a little presence of sense intronic and unprocessed pseudogenes. 
 
-**## 2. Perform gene ontology enrichment analysis of the two sets of DEGs using the command line wrapper of GOstats R package for biological processes. Plot results using any graphical representation and discuss results.**
+**2. Perform gene ontology enrichment analysis of the two sets of DEGs using the command line wrapper of GOstats R package for biological processes. Plot results using any graphical representation and discuss results.**
 
 The second step is to perform an enrichment analysis using GOstas R package and then looking at the major pathways by using REVIGO online tool. Well, in this case we have to consider only the biological process, so let’s start with the genes overexpressed in brain. In this case we obtain a high number of biological process associated with these genes, (131).
 Using REVIGO we can visualize these pathways to simplify the analysis:
@@ -23,7 +23,7 @@ Well, in this case we have obtained 119 pathways of genes overexpressed in liver
 
 
 
-3.	Analyze differential splicing using SUPPA between brain and liver for skipping exon, intron retention, mutually exclusive exon and alternative first exon. Plot top results using heatmaps. Different thresholds may be chosen for each event type. 
+**3.Analyze differential splicing using SUPPA between brain and liver for skipping exon, intron retention, mutually exclusive exon and alternative first exon. Plot top results using heatmaps. Different thresholds may be chosen for each event type.**
 
 Well, in this step we have to analyze differential splicing using SUPPA between brain and liver for skipping exon (SE), intron retention (RI), mutually exclusive exon (MX) and alternative first exon (AF); then we have to plot using heatmap the results changing the values of PSI and p-value (if needed). The PSI is defined as the percent-spliced-in and represents the significance of splicing event; so, higher the value (0 to 1) more meaning is the change in the splice event. 
 Let’s see what we have obtained: in the case of SE and AF we used a PSI of 0.5 and a p-value of 0.05, obtaining 11 and 16 splicing events respectively.
@@ -36,37 +36,37 @@ While, in the case of the MX and RI, we had to use a PSI of 0.3 because with a P
 ![Schermata 2020-03-29 alle 18 34 51](https://user-images.githubusercontent.com/62135962/77860266-926dcf00-720e-11ea-8b78-4fe3ae76464e.png)
 ![Schermata 2020-03-29 alle 18 35 09](https://user-images.githubusercontent.com/62135962/77860269-939efc00-720e-11ea-8af2-1b5648d2012d.png)
 
-4.	Find H3K4me3 peaks shared by brain and liver and the ones exclusively found in each tissue using the narrow peaks found in /tutorial/results using bedtools intersect. Show results using a bar plot colored by the color code used during the hands-on. Palette is availables at /tutorial/palettes/palTissue.txt. Any color may be chosen for shared peaks. 
+**4.Find H3K4me3 peaks shared by brain and liver and the ones exclusively found in each tissue using the narrow peaks found in /tutorial/results using bedtools intersect. Show results using a bar plot colored by the color code used during the hands-on. Palette is availables at /tutorial/palettes/palTissue.txt. Any color may be chosen for shared peaks.** 
 
 In this step we want to look at the H3K4me3 peaks in three different conditions: shared peaks, brain-specific peaks and liver-specific peaks. In the case of brain, we obtained 4813 peaks, in the liver 7114 and the common are 19357. Let’s visualize this data: 
 
 ![Schermata 2020-03-29 alle 18 47 52](https://user-images.githubusercontent.com/62135962/77860285-b29d8e00-720e-11ea-91b0-f183ccef1e7a.png)
 
 
-5.	Create a BED file of 200bp up/downstream TSS of genes and overlap DEGs (step 1) with the 3 sets of H3K4me3 peaks classified in the previous step (4). Show three examples in the UCSC genome browser, including RNA-seq, ChIP-seq and ATAC-seq tracks. Ideally, one example of each peak set (i.e. shared peak, peak exclusively called in brain and peak exclusively called in liver). Discuss the integration of the three datasets in the TSS of the selected cases. 
+**5.Create a BED file of 200bp up/downstream TSS of genes and overlap DEGs (step 1) with the 3 sets of H3K4me3 peaks classified in the previous step (4). Show three examples in the UCSC genome browser, including RNA-seq, ChIP-seq and ATAC-seq tracks. Ideally, one example of each peak set (i.e. shared peak, peak exclusively called in brain and peak exclusively called in liver). Discuss the integration of the three datasets in the TSS of the selected cases.**
 
 Well, the aim of this step is to use the BED file of 200bp up/downstream TSS of genes created with the code of the hands on and then, using the DEGs of brain and liver, looking for the coordinates of TSS that correspond to our overexpressed genes. Then, we have to use the BED files of the H3K4me3 peaks that we have generated in the previous step and using the bedtools intersect we want to check how genes are overexpressed and have H3K4me3 peaks with specific-tissues and common tissue too. So, we have to compare TSS overexpressed in brain with H3K4me3 peaks of brain, TSS overexpressed in liver and H3K4me3 peaks of liver and both TSS (liver and brain) with H3K4me3 common peaks (totally we obtain four files). Then, we have to use UCSC to investigate the including RNA-seq, ChIP-seq and ATAC-seq tracks using one example of shared peak, peak exclusively called in brain and peak exclusively called in liver. Let’s see: 
 
-1-	In the case of overexpressed genes in liver with specific H3K4me3 in that tissue we chose the Sex hormone-binding globulin
+__1-In the case of overexpressed genes in liver with specific H3K4me3 in that tissue we chose the Sex hormone-binding globulin__
 
 ![UCSC1](https://user-images.githubusercontent.com/62135962/77860328-ebd5fe00-720e-11ea-9fed-58a2675681e0.png)
 
      In this case we can clearly see that in the RNAseq we have tracks only in the case of liver (overexpressed in liver) while in the brain in totally absent, as we expected. In the case of ChiP-seq instead, we see that there are tracks in both tissues, this is due to the fact that H3K4me3 in present in both tissues. However, in ATAC-seq (open chromatin regions) also if the tracks are present in both tissues, we can notice that is more constant in the liver, explaining why we have the expression in liver and not in brain 
 
-2-	G protein-gated K+ channel subunit 3 GIRK3 to explain the TSS of overexpressed genes in brain and the H3K4me3 peaks in the same tissue:
+__2-G protein-gated K+ channel subunit 3 GIRK3 to explain the TSS of overexpressed genes in brain and the H3K4me3 peaks in the same tissue:__
 
 ![UCSC2](https://user-images.githubusercontent.com/62135962/77860350-0b6d2680-720f-11ea-9637-8e991afcb385.png)
 
 Also in this case we can see how the peak is present in RNAseq only in the tissue of interest while in the liver is absent. The CHIPseq peak in this case is much more consistent in the brain (tissue of interest) while in the liver is less powerful. The ATACseq, instead, shows peak in both tissue too. 
 
-3-	The last example we use overexpressed genes in liver with common peaks in both tissues. In this case we use the Carboxypeptidase N catalytic chain to illustrate the example:
+__3-The last example we use overexpressed genes in liver with common peaks in both tissues. In this case we use the Carboxypeptidase N catalytic chain to illustrate the example:__
 
 ![UCSC3](https://user-images.githubusercontent.com/62135962/77860370-28095e80-720f-11ea-8ac4-d41b7a9b353c.png)
 
 In this case we can see how, considering RNAseq, the peak is absent in the brain while is resent in liver. In the case of CHIPseq the peak is present and constant in both tissues, as we could expect because we’re looking at the common peaks. Also in ATACseq the tracks are present in both cases  but in liver appear to be more representative (this cuould be related to the fact that is a overexpressed gene of liver). 
 
-6.	Show two examples of alternative first exons in the UCSC genome browser, including RNA-seq, ChIP-seq and ATAC-seq tracks. Discuss the integration of the three datasets in the TSS of the selected cases.
- Alternative splicing (AS) contributes significantly to protein diversity, by selectively using different combinations of exons of the same gene under certain circumstances. One particular type of AS is the use of alternative first exons (AFEs), which can have consequences far beyond the fine-tuning of protein functions. For example, AFEs may change the N-termini of proteins and thereby direct them to different cellular compartments
+**6.Show two examples of alternative first exons in the UCSC genome browser, including RNA-seq, ChIP-seq and ATAC-seq tracks. Discuss the integration of the three datasets in the TSS of the selected cases.
+ Alternative splicing (AS) contributes significantly to protein diversity, by selectively using different combinations of exons of the same gene under certain circumstances. One particular type of AS is the use of alternative first exons (AFEs), which can have consequences far beyond the fine-tuning of protein functions. For example, AFEs may change the N-termini of proteins and thereby direct them to different cellular compartments**
 
 Protein Mpv17  is an example of protein in which there is an AF splicing event. 
 
